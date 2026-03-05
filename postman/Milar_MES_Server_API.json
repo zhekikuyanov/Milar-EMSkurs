@@ -1,0 +1,110 @@
+{
+  "info": {
+    "name": "Milar MES Server API",
+    "description": "Серверная часть ИС дистанционного мониторинга производства — Milar MES Server",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:8000/api/v1" },
+    { "key": "token", "value": "" }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [ { "key": "token", "value": "{{token}}" } ]
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@milar.local\",\n  \"password\": \"password\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "Logout",
+          "request": { "method": "POST", "url": "{{base_url}}/logout" }
+        },
+        {
+          "name": "Current User",
+          "request": { "method": "GET", "url": "{{base_url}}/user" }
+        },
+        {
+          "name": "Forgot Password",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/forgot-password",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@example.com\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Nomenclature",
+      "item": [
+        { "name": "List", "request": { "method": "GET", "url": "{{base_url}}/nomenclature" } },
+        { "name": "Create", "request": { "method": "POST", "url": "{{base_url}}/nomenclature", "body": { "mode": "raw", "raw": "{\n  \"code\": \"ITEM-001\",\n  \"name\": \"Изделие 1\",\n  \"type\": \"product\",\n  \"unit\": \"pcs\"\n}" } } },
+        { "name": "Show", "request": { "method": "GET", "url": "{{base_url}}/nomenclature/1" } },
+        { "name": "Update", "request": { "method": "PUT", "url": "{{base_url}}/nomenclature/1" } },
+        { "name": "Delete", "request": { "method": "DELETE", "url": "{{base_url}}/nomenclature/1" } }
+      ]
+    },
+    {
+      "name": "Warehouses",
+      "item": [
+        { "name": "List", "request": { "method": "GET", "url": "{{base_url}}/warehouses" } },
+        { "name": "Balances", "request": { "method": "GET", "url": "{{base_url}}/warehouse/balances" } },
+        { "name": "Receipt", "request": { "method": "POST", "url": "{{base_url}}/warehouse/receipt", "body": { "mode": "raw", "raw": "{\n  \"warehouse_id\": 1,\n  \"nomenclature_id\": 1,\n  \"quantity\": 100,\n  \"batch_number\": \"BATCH-001\"\n}" } } },
+        { "name": "Issue", "request": { "method": "POST", "url": "{{base_url}}/warehouse/issue" } },
+        { "name": "Transfer", "request": { "method": "POST", "url": "{{base_url}}/warehouse/transfer" } },
+        { "name": "Shipment", "request": { "method": "POST", "url": "{{base_url}}/warehouse/shipment" } }
+      ]
+    },
+    {
+      "name": "Production Orders",
+      "item": [
+        { "name": "List", "request": { "method": "GET", "url": "{{base_url}}/production-orders" } },
+        { "name": "Create", "request": { "method": "POST", "url": "{{base_url}}/production-orders" } },
+        { "name": "Show", "request": { "method": "GET", "url": "{{base_url}}/production-orders/1" } },
+        { "name": "Update Status", "request": { "method": "POST", "url": "{{base_url}}/production-orders/1/status", "body": { "mode": "raw", "raw": "{\n  \"status\": \"in_progress\"\n}" } } }
+      ]
+    },
+    {
+      "name": "Operator",
+      "item": [
+        { "name": "Tasks", "request": { "method": "GET", "url": "{{base_url}}/operator/tasks" } },
+        { "name": "Start Operation", "request": { "method": "POST", "url": "{{base_url}}/operator/operations/start" } },
+        { "name": "Finish Operation", "request": { "method": "POST", "url": "{{base_url}}/operator/operations/1/finish" } },
+        { "name": "Report Downtime", "request": { "method": "POST", "url": "{{base_url}}/operator/downtime" } }
+      ]
+    },
+    {
+      "name": "Reports",
+      "item": [
+        { "name": "Production Summary", "request": { "method": "GET", "url": "{{base_url}}/reports/production-summary?date_from=2025-01-01&date_to=2025-12-31" } },
+        { "name": "OEE", "request": { "method": "GET", "url": "{{base_url}}/reports/oee" } },
+        { "name": "Defects Analysis", "request": { "method": "GET", "url": "{{base_url}}/reports/defects-analysis" } }
+      ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        { "name": "Users List", "request": { "method": "GET", "url": "{{base_url}}/admin/users" } },
+        { "name": "Create User", "request": { "method": "POST", "url": "{{base_url}}/admin/users" } },
+        { "name": "Audit Logs", "request": { "method": "GET", "url": "{{base_url}}/admin/audit-logs" } },
+        { "name": "Settings", "request": { "method": "GET", "url": "{{base_url}}/admin/settings" } }
+      ]
+    }
+  ]
+}
