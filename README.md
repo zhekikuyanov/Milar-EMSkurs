@@ -38,20 +38,37 @@ php artisan key:generate
 - `DB_USERNAME`, `DB_PASSWORD`
 - При использовании Redis: `CACHE_STORE=redis`, `QUEUE_CONNECTION=redis`
 
-3. Выполните миграции и сидеры:
+3. Создайте базу данных и выполните миграции и сидеры:
 
 ```bash
+php artisan db:create
 php artisan migrate
 php artisan db:seed
 ```
 
-4. Запуск сервера:
+Команда `db:create` создаёт БД `milar_mes` в MySQL, если её ещё нет. Если предпочитаете создать БД вручную:
+
+```sql
+CREATE DATABASE milar_mes CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
+
+4. Запуск сервера (сайт откроется локально):
 
 ```bash
 php artisan serve
 ```
 
-API доступен по адресу: **http://localhost:8000/api/v1**
+- **Сайт (веб-интерфейс):** http://localhost:8000 (главная, заказы, операции, качество, вход).
+- **API:** http://localhost:8000/api/v1
+
+## Как открыть проект как сайт
+
+Laravel — серверное PHP-приложение. Чтобы он открывался как сайт, нужен сервер с PHP и MySQL.
+
+- **Локально:** после установки выполните `php artisan serve` — сайт будет доступен по http://localhost:8000.
+- **В интернете:** разверните проект на хостинге с поддержкой PHP и MySQL (например, Beget, Timeweb, REG.RU, или бесплатные платформы вроде [Render](https://render.com), [Railway](https://railway.app) с добавлением MySQL). Укажите в настройках веб-корень в папку `public`, настройте `.env` (БД, `APP_URL`) и выполните миграции и сидеры на сервере.
+
+GitHub Pages **не подходит** для Laravel: он не выполняет PHP, только статические страницы.
 
 ## Учётная запись по умолчанию
 
@@ -133,6 +150,23 @@ php artisan test
 ```
 
 Есть тесты авторизации и API производственных заказов.
+
+## Устранение неполадок
+
+### Unknown database 'milar_mes'
+
+Сначала создайте базу: `php artisan db:create`, затем `php artisan migrate` и `php artisan db:seed`.
+
+### Ошибка "Failed to open stream" / путь с кракозябрами (╨Я╨Ъ вместо ПК)
+
+На Windows путь с кириллицей (например, `C:\Users\ПК\Desktop\curs`) может ломать загрузку файлов из `vendor`. Варианты:
+
+1. **Перенести проект в папку без кириллицы**, например: `C:\Projects\curs` или `C:\laravel\milar-mes`.
+2. **В Git Bash** выполнять команды из корня проекта: `cd ~/Desktop/curs` (без `c:\Users\ПК\...`), затем `php artisan db:create`, `php artisan migrate`, `php artisan db:seed`.
+
+### В Git Bash: cd не находит путь с обратными слэшами
+
+Используйте путь в стиле Unix: `cd ~/Desktop/curs` или `cd /c/Users/ПК/Desktop/curs`.
 
 ## Документация по ТЗ
 
